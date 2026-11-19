@@ -13,7 +13,7 @@
         </button>
       </div>
     </div>
-    <input type="range" :min="min" :max="max" v-model.number="input" :step="step" class="w-full" />
+    <input v-model.number="input" type="range" :min="min" :max="max" :step="step" class="w-full" />
   </div>
 </template>
 
@@ -56,7 +56,10 @@ function minus(): void {
   input.value -= props.step
 }
 
-watch(input, () => emit('slide', input.value))
+watch(input, () => {
+  emit('slide', input.value)
+  input.value = props.val
+})
 </script>
 
 <style lang="scss" scoped></style>

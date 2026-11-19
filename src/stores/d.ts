@@ -9,9 +9,9 @@ export type Theme = (typeof Theme)[keyof typeof Theme]
 export const Setting = {
   N: {
     name: 'N',
-    val: 50,
+    val: 100,
     min: 2,
-    max: 100,
+    max: 500,
     step: 2,
     clipper: (val: number): number => utils.clip(val, Setting.N.min, Setting.N.max),
   },
@@ -35,7 +35,7 @@ export const Setting = {
     name: 'Circle Stroke Width',
     val: 0.3,
     min: 0.1,
-    max: 1,
+    max: 5,
     step: 0.1,
     clipper: (val: number): number =>
       utils.clip(val, Setting.CircleStrokeWidth.min, Setting.CircleStrokeWidth.max),
@@ -53,7 +53,7 @@ export const Setting = {
     name: 'Vector Stroke Width',
     val: 0.3,
     min: 0.1,
-    max: 1,
+    max: 5,
     step: 0.1,
     clipper: (val: number): number =>
       utils.clip(val, Setting.VectorStrokeWidth.min, Setting.VectorStrokeWidth.max),
@@ -69,9 +69,9 @@ export const Setting = {
   },
   PathStrokeWidth: {
     name: 'Path Stroke Width',
-    val: 0.3,
+    val: 1,
     min: 0.1,
-    max: 1,
+    max: 5,
     step: 0.1,
     clipper: (val: number): number =>
       utils.clip(val, Setting.PathStrokeWidth.min, Setting.PathStrokeWidth.max),

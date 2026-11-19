@@ -1,8 +1,4 @@
 <template>
-  <button @click="togglePlay" class="fixed bdvh-1/10 ldvw-5/10 font-size-md bold underline-l">
-    <span v-if="!isPlaying">Play</span>
-    <span v-if="isPlaying">Pause</span>
-  </button>
   <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" :viewBox="`0 0 ${viewboxWidth} ${viewboxHeight}`">
     <g :transform="`scale(${setting.Scale.val})`" class="transform-origin-center">
       <defs>
@@ -27,6 +23,12 @@
         :stroke-opacity="setting.PathStrokeOpacity.val" :d="d" />
     </g>
   </svg>
+  <div class="flex a-center j-center w-dvw">
+    <button @click="togglePlay" class="font-size-lg bold underline-l">
+      <span v-if="!isPlaying">Play</span>
+      <span v-if="isPlaying">Pause</span>
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -51,8 +53,8 @@ const props = defineProps({
 const settingStore = useSettingStore()
 const setting = settingStore.setting
 
-const viewboxCenterX: number = props.viewboxWidth / 2
-const viewboxCenterY: number = props.viewboxHeight / 2
+const viewboxCenterX = computed(() => props.viewboxWidth / 2)
+const viewboxCenterY = computed(() => props.viewboxHeight / 2)
 const xn = ref<Array<{ x: number; y: number }>>([])
 const xk = ref<Array<{ A: number; re: number; im: number; phase: number }>>([])
 
@@ -64,7 +66,7 @@ function calXn(): void {
     const pathLength: number = props.svgPath.getTotalLength()
     const dist: number = t * pathLength
     const point: DOMPoint = props.svgPath.getPointAtLength(dist)
-    xn.value!.push({ x: point.x - viewboxCenterX, y: point.y - viewboxCenterY })
+    xn.value!.push({ x: point.x - viewboxCenterX.value, y: point.y - viewboxCenterY.value })
   }
 }
 
@@ -107,8 +109,8 @@ let t: number = 0
 let isPlaying = ref<boolean>(false)
 
 function animate(): void {
-  let prevCx: number = viewboxCenterX
-  let prevCy: number = viewboxCenterY
+  let prevCx: number = viewboxCenterX.value
+  let prevCy: number = viewboxCenterY.value
 
   for (let k = -setting.N.val / 2; k < setting.N.val / 2; k++) {
     const index: number = k + setting.N.val / 2
@@ -155,6 +157,12 @@ watch(isPlaying, () => {
 })
 
 watch(setting.N, () => {
+  resetAnimation()
+  calXn()
+  calXk()
+})
+
+watch(props, () => {
   resetAnimation()
   calXn()
   calXk()
