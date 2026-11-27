@@ -6,7 +6,7 @@
 <script setup lang="ts">
 import GlobalHeader from '@/layout/global-header.vue'
 import { watchEffect } from 'vue'
-import { useThemeStore } from './stores/theme.store'
+import { useThemeStore } from './stores/ThemeStore/theme.store'
 
 const themeStore = useThemeStore()
 watchEffect(() => document.body.style.setProperty('--theme', themeStore.theme))

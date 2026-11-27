@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, watchEffect } from 'vue'
-import { Setting } from './d'
+import { Setting, SettingName } from './d'
+import * as utils from '@/utils/utils'
 
 function loadStoredSetting(storageKey: string): Setting {
   const setting = Setting
@@ -9,15 +10,9 @@ function loadStoredSetting(storageKey: string): Setting {
   if (stored) {
     try {
       const parsed = JSON.parse(stored)
-      const keys = Object.keys(Setting) as Array<keyof Setting>
 
-      for (const key of keys) {
-        if (key in parsed) {
-          if (typeof parsed[key].val === typeof Setting[key].val) {
-            setting[key].val = setting[key].clipper(parsed[key].val)
-          }
-        }
-      }
+      if (typeof parsed !== typeof Setting) return setting
+      return parsed
     } catch (error) {
       console.error('Error parsing stored setting:', error, '\n- Fallback to Default Setting')
     }
@@ -35,8 +30,8 @@ export const useSettingStore = defineStore('setting', () => {
   const setting = ref<Setting>(loadStoredSetting(STORAGE_KEY))
   watchEffect(() => saveSetting(STORAGE_KEY, setting.value))
 
-  function changeSetting(target: keyof Setting, val: number): void {
-    setting.value[target].val = setting.value[target].clipper(val)
+  function changeSetting(name: SettingName, val: number): void {
+    setting.value[name].val = utils.clip(val, setting.value[name].min, setting.value[name].max)
   }
 
   return { setting, changeSetting }

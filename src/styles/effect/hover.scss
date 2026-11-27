@@ -3,7 +3,7 @@
     position: relative;
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       bottom: -$offset;
       width: 0;

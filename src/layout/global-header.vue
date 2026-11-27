@@ -6,16 +6,16 @@
     <div class="relative flex row a-center j-around w-132 h-32 pr-16">
       <SwitchBtn @switch="themeStore.switchTheme" :is-active="themeStore.isDark" :img-left="icons.sun"
         :img-right="icons.moonStars" />
-      <Settings />
+      <Setting />
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
 import SwitchBtn from '@/components/switch-btn.vue'
-import Settings from '@/layout/settings.vue'
+import Setting from '@/layout/setting.vue'
 import * as icons from '@/assets/img/d'
-import { useThemeStore } from '@/stores/theme.store'
+import { useThemeStore } from '@/stores/ThemeStore/theme.store'
 
 const themeStore = useThemeStore()
 </script>

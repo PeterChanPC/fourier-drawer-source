@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watchEffect } from 'vue'
-import { Theme } from './d'
+import { Theme } from './theme.d'
 
 function loadStoredTheme(storageKey: string): Theme {
   const stored: string | null = localStorage.getItem(storageKey)

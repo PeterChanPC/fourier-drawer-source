@@ -1,71 +1,57 @@
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" :viewBox="`0 0 ${viewboxWidth} ${viewboxHeight}`">
-    <g :transform="`scale(${setting.Scale.val})`" class="transform-origin-center">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+    :viewBox="`0 0 ${svgStore.svg.viewboxWidth} ${svgStore.svg.viewboxHeight}`">
+    <g :transform="`scale(${setting[SettingName.Scale].val})`" class="transform-origin-center">
       <defs>
         <marker id="arrow" :view-box="`0
           0
-          ${setting.VectorStrokeWidth.val}
-          ${setting.VectorStrokeWidth.val}`" :refX="setting.VectorStrokeWidth.val + 3"
-          :refY="(setting.VectorStrokeWidth.val + 3) / 2" :markerWidth="setting.VectorStrokeWidth.val + 3"
-          :markerHeight="setting.VectorStrokeWidth.val + 3" orient="auto-start-reverse" fill="currentColor"
-          stroke-opacity="vectorStrokeOpacity">
+          ${setting[SettingName.VectorStrokeWidth].val}
+          ${setting[SettingName.VectorStrokeWidth].val}`" :refX="setting[SettingName.VectorStrokeWidth].val + 3"
+          :refY="(setting[SettingName.VectorStrokeWidth].val + 3) / 2"
+          :markerWidth="setting[SettingName.VectorStrokeWidth].val + 3"
+          :markerHeight="setting[SettingName.VectorStrokeWidth].val + 3" orient="auto-start-reverse" fill="currentColor"
+          :stroke-opacity="setting[SettingName.VectorStrokeOpacity].val">
           <path
-            :d="`M 0 0 L ${setting.VectorStrokeWidth.val + 3} ${(setting.VectorStrokeWidth.val + 3) / 2} L 0 ${setting.VectorStrokeWidth.val + 3} z`" />
+            :d="`M 0 0 L ${setting[SettingName.VectorStrokeWidth].val + 3} ${(setting[SettingName.VectorStrokeWidth].val + 3) / 2} L 0 ${setting[SettingName.VectorStrokeWidth].val + 3} z`" />
         </marker>
       </defs>
       <circle v-for="(prop, index) in circles" :r="prop.r" :cx="prop.cx" :cy="prop.cy" :key="`c${index}`" fill="none"
-        stroke="currentColor" :stroke-width="setting.CircleStrokeWidth.val"
-        :stroke-opacity="setting.CircleStrokeOpacity.val" />
+        stroke="currentColor" :stroke-width="setting[SettingName.CircleStrokeWidth].val"
+        :stroke-opacity="setting[SettingName.CircleStrokeOpacity].val" />
       <line v-for="(prop, index) in vectors" :x1="prop.x1" :x2="prop.x2" :y1="prop.y1" :y2="prop.y2" :key="`v${index}`"
-        stroke="currentColor" :stroke-width="setting.VectorStrokeWidth.val"
-        :stroke-opacity="setting.VectorStrokeOpacity.val" marker-end="url(#arrow)" />
-      <path fill="none" stroke="currentColor" :stroke-width="setting.PathStrokeWidth.val"
-        :stroke-opacity="setting.PathStrokeOpacity.val" :d="d" />
+        stroke="currentColor" :stroke-width="setting[SettingName.VectorStrokeWidth].val"
+        :stroke-opacity="setting[SettingName.VectorStrokeOpacity].val" marker-end="url(#arrow)" />
+      <path fill="none" stroke="currentColor" :stroke-width="setting[SettingName.PathStrokeWidth].val"
+        :stroke-opacity="setting[SettingName.PathStrokeOpacity].val" :d="d" />
     </g>
   </svg>
-  <div class="flex a-center j-center w-dvw">
-    <button @click="togglePlay" class="font-size-lg bold underline-l">
-      <span v-if="!isPlaying">Play</span>
-      <span v-if="isPlaying">Pause</span>
-    </button>
-  </div>
+  <DrawerController @togglePlay="togglePlay" @switchSvg="resetAnimation" :isPlaying="isPlaying" />
 </template>
 
 <script setup lang="ts">
-import { useSettingStore } from '@/stores/setting.store';
-import { ref, computed, watch, onUpdated } from 'vue'
-
-const props = defineProps({
-  svgPath: {
-    type: SVGPathElement,
-    default: undefined,
-  },
-  viewboxWidth: {
-    type: Number,
-    default: 200,
-  },
-  viewboxHeight: {
-    type: Number,
-    default: 200,
-  },
-})
+import DrawerController from '@/views/Drawer/drawer-controller.vue'
+import { SettingName } from '@/stores/SettingStore/d';
+import { useSettingStore } from '@/stores/SettingStore/setting.store';
+import { useSvgStore } from '@/stores/SvgStore/svg.store';
+import { ref, computed, watch, onMounted } from 'vue'
 
 const settingStore = useSettingStore()
 const setting = settingStore.setting
 
-const viewboxCenterX = computed(() => props.viewboxWidth / 2)
-const viewboxCenterY = computed(() => props.viewboxHeight / 2)
+const svgStore = useSvgStore()
+
+const viewboxCenterX = computed(() => svgStore.svg.viewboxWidth / 2)
+const viewboxCenterY = computed(() => svgStore.svg.viewboxHeight / 2)
 const xn = ref<Array<{ x: number; y: number }>>([])
 const xk = ref<Array<{ A: number; re: number; im: number; phase: number }>>([])
 
 function calXn(): void {
-  if (!props.svgPath) return
-
   // extract Xn out of svg path element into a list of N elements
+  if (!svgStore.svg.path) return
   for (let t = 0; t <= 1; t += 1 / setting.N.val) {
-    const pathLength: number = props.svgPath.getTotalLength()
+    const pathLength: number = svgStore.svg.path.getTotalLength()
     const dist: number = t * pathLength
-    const point: DOMPoint = props.svgPath.getPointAtLength(dist)
+    const point: DOMPoint = svgStore.svg.path.getPointAtLength(dist)
     xn.value!.push({ x: point.x - viewboxCenterX.value, y: point.y - viewboxCenterY.value })
   }
 }
@@ -150,6 +136,8 @@ function resetAnimation(): void {
   vectors.value = []
   t = 0
   d.value = "M "
+  calXn()
+  calXk()
 }
 
 watch(isPlaying, () => {
@@ -158,21 +146,10 @@ watch(isPlaying, () => {
 
 watch(setting.N, () => {
   resetAnimation()
-  calXn()
-  calXk()
 })
 
-watch(props, () => {
+onMounted(() => {
   resetAnimation()
-  calXn()
-  calXk()
-})
-
-onUpdated(() => {
-  if (!isPlaying.value) {
-    calXn()
-    calXk()
-  }
 })
 </script>
 
