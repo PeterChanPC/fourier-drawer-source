@@ -75,3 +75,20 @@
   opacity: 0 !important;
   scale: 0 !important;
 }
+
+.slide-list-move,
+.slide-list-enter-active,
+.slide-list-leave-active {
+  pointer-events: none !important;
+  transition: all 0.4s ease !important;
+}
+
+.slide-list-enter-from {
+  opacity: 0 !important;
+  right: 0 !important;
+}
+
+.slide-list-leave-to {
+  opacity: 0 !important;
+  left: 0 !important;
+}

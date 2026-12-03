@@ -148,8 +148,13 @@ watch(setting.N, () => {
   resetAnimation()
 })
 
+let isFirstLoad: boolean = true
 onMounted(() => {
   resetAnimation()
+  if (isFirstLoad) {
+    isFirstLoad = false
+    isPlaying.value = true
+  }
 })
 </script>
 

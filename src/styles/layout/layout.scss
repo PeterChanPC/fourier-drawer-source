@@ -35,11 +35,11 @@
       #{$dir}: $i * 10%;
     }
 
-    .#{$dir-label}dvw-#{$i}\/10 {
+    .#{$dir-label}-#{$i}0dvw {
       #{$dir}: $i * 10dvw;
     }
 
-    .#{$dir-label}dvh-#{$i}\/10 {
+    .#{$dir-label}-#{$i}0dvh {
       #{$dir}: $i * 10dvh;
     }
   }

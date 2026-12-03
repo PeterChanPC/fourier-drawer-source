@@ -1,6 +1,5 @@
 <template>
-  <button @click="switchSvg" class="relative flex a-center j-center pb-5"
-    :class="{ 'o-1/2': svgStore.svg.name === name }">
+  <button @click="switchSvg" class="relative flex a-center j-center txt-nowrap">
     <span>
       {{ name }}
     </span>

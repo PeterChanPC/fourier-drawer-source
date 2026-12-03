@@ -29,13 +29,12 @@
   background: radial-gradient(var(--bg-color-secondary), transparent 50%, transparent 100%);
 }
 
-.fading-side {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--bg-color-primary) 25% 75%,
-    transparent 100%
-  );
+.fading-right {
+  mask-image: linear-gradient(to right, var(--bg-color-primary), transparent 100%);
+}
+
+.fading-left {
+  mask-image: linear-gradient(to left, var(--bg-color-primary), transparent 100%);
 }
 
 .glooey {

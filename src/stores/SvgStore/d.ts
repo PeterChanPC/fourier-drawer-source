@@ -4,6 +4,8 @@ import * as icons from '@/assets/img/d'
 export enum SvgName {
   Signature = 'Signature',
   MusicNote = 'Music Note',
+  Cat = 'Cat',
+  Coffee = 'Coffee',
 }
 
 export interface ISvg {
@@ -27,6 +29,18 @@ export const Svg: SvgRecord = {
     path: utils.getPathFromRawSvg(icons.musicNote),
     viewboxWidth: 200,
     viewboxHeight: 200,
+  },
+  [SvgName.Cat]: {
+    name: SvgName.Cat,
+    path: utils.getPathFromRawSvg(icons.cat),
+    viewboxWidth: 300,
+    viewboxHeight: 450,
+  },
+  [SvgName.Coffee]: {
+    name: SvgName.Coffee,
+    path: utils.getPathFromRawSvg(icons.coffee),
+    viewboxWidth: 400,
+    viewboxHeight: 500,
   },
 }
 
