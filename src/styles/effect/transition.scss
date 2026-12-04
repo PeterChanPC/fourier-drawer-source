@@ -1,3 +1,9 @@
+@for $i from 1 through 10 {
+  .transition-#{$i}00 {
+    transition: all $i * 100ms ease !important;
+  }
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 200ms ease !important;

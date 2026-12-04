@@ -9,7 +9,7 @@
     <button v-for="(name, index) in visibleSvgNames" :key="name" @click="switchSvg(name)"
       class="relative row-1 flex a-center j-center w-auto h-30 ml-auto mr-auto txt-nowrap font-size-xs"
       :class="{ 'col-2 fading-left': index === 0, 'col-3 pointer-none': index === 1, 'col-4 fading-right': index === 2 }">
-      <span :class="{ 'scale-12/10': index === 1 }">
+      <span class="transition-400" :class="{ 'scale-12/10': index === 1 }">
         {{ name }}
       </span>
     </button>
