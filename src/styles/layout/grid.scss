@@ -1,20 +1,38 @@
-@use "../variable" as var;
+@use '../variable' as var;
 
-@for $i from 0 through 5 {
-  .grid-cols-#{$i} {
+@for $i from 0 through 7 {
+  .grid-col-#{$i} {
     grid-template-columns: repeat($i, minmax(0, 1fr));
+  }
+
+  .col-#{$i} {
+    grid-column: $i;
   }
 
   .col-span-#{$i} {
     grid-column: span $i;
   }
 
-  .grid-rows-#{$i} {
+  .grid-row-#{$i} {
     grid-template-rows: repeat($i, minmax(0, 1fr));
+  }
+
+  .row-#{$i} {
+    grid-row: $i;
   }
 
   .row-span-#{$i} {
     grid-row: span $i;
+  }
+
+  @for $j from 0 through 5 {
+    .col-#{$i}-span-#{$j} {
+      grid-column: $i span $j;
+    }
+
+    .row-#{$i}-span-#{$j} {
+      grid-row: $i span $j;
+    }
   }
 }
 
